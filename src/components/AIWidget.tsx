@@ -21,7 +21,7 @@ const AGENTS = [
   { id: "agent_2001kq5f25qyeccak1sh01zdcw5d", name: "Business Assessment Intake" },
   { id: "agent_4201kq5jdgtben1v8cmccvmjs9ng", name: "Investor & Founder Enquiry (Capco)" },
   { id: "agent_3101kq5jjnesfxnrbvya0p4g2ej1", name: "Lead Follow-Up - OB 1" },
-  { id: "agent_placeholder_ob2", name: "Cold Manufacturer Outreach - OB-2" },
+  { id: "agent_0401kq61b1t1e1y8m156y9sn73qz", name: "COLD MANUFACTURER OUTREACH - OB - 2" },
   { id: "agent_4801kq61nyaves7t2a5ens16akas", name: "PORTFOLIO & CLIENT CHECK-IN - OB - 3" },
   { id: "agent_placeholder_ob4", name: "RE-ENGAGEMENT (DORMANT LEADS) - OB - 4" },
 ];
