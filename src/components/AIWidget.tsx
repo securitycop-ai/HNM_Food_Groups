@@ -26,26 +26,20 @@ export const AIWidget = () => {
       document.body.appendChild(script);
     }
 
-    // 2. Scan the widget's Shadow DOM and REPLACE the ElevenLabs branding with ArivuLabs
+    // 2. Scan the widget's Shadow DOM to update branding
     const modifyElevenLabsBranding = () => {
       const widget = document.querySelector("elevenlabs-convai");
       if (!widget || !widget.shadowRoot) return;
-      
-      // Clean up the old aggressive hiding script if it's still lingering in the DOM
-      const oldStyle = widget.shadowRoot.getElementById("arivu-css-override");
-      if (oldStyle) oldStyle.remove();
 
-      // Find the links pointing to elevenlabs and convert them to ArivuLabs
+      // Update the link itself
       const links = widget.shadowRoot.querySelectorAll('a');
       links.forEach(link => {
         const href = link.getAttribute('href') || '';
-        // Target the native branding link
         if (href.includes('elevenlabs') || link.dataset.arivu === "true") {
           link.dataset.arivu = "true";
           link.href = "https://arivulabs.ai";
           link.target = "_blank";
           
-          // Force styles to exactly match your screenshot (gray text, right-aligned)
           link.style.cssText = `
             display: inline-block !important;
             color: #8c8c8c !important;
@@ -57,7 +51,6 @@ export const AIWidget = () => {
             pointer-events: auto !important;
           `;
           
-          // Inject the exact HTML structure from the screenshot
           const desiredHTML = 'Powered by <span style="text-decoration: underline;">ArivuLabs</span>';
           if (link.innerHTML !== desiredHTML) {
             link.innerHTML = desiredHTML;
@@ -65,25 +58,33 @@ export const AIWidget = () => {
         }
       });
 
-      // Hide standalone "Powered by" text nodes if the widget places them outside the link tag
+      // Eradicate any extra "Powered by" text nodes floating around OUTSIDE our link
       const walk = (node: Node) => {
-        if (node.nodeType === 3 && node.nodeValue) {
-          const text = node.nodeValue.toLowerCase().trim();
-          if (text === "powered by" || text === "powered by:") {
-            const parent = node.parentElement;
-            if (parent && !parent.closest('a[data-arivu="true"]')) {
-              parent.style.display = "none";
-            }
+        // Do not touch text inside our newly created ArivuLabs link
+        if (node.parentElement && node.parentElement.closest('a[data-arivu="true"]')) {
+          return;
+        }
+
+        if (node.nodeType === 3 && node.nodeValue) { // If it's a text node
+          if (node.nodeValue.toLowerCase().includes("powered by")) {
+            node.nodeValue = ""; // Wipe the text
           }
-        } else if (node.nodeType === 1) {
-          node.childNodes.forEach(walk);
+        } else if (node.nodeType === 1) { // If it's an element
+          const el = node as HTMLElement;
+          // If it's a standalone span saying "Powered by", hide it
+          if (el.tagName === 'SPAN' && el.textContent?.toLowerCase().trim() === 'powered by') {
+            el.style.display = 'none';
+          }
+          // Continue walking down the tree
+          Array.from(node.childNodes).forEach(walk);
         }
       };
+      
       walk(widget.shadowRoot);
     };
 
-    // Run interval to ensure it catches the element as soon as the widget renders it
-    const interval = setInterval(modifyElevenLabsBranding, 100);
+    // Run interval fast enough to catch it as soon as it renders
+    const interval = setInterval(modifyElevenLabsBranding, 50);
     return () => clearInterval(interval);
   }, []);
 
