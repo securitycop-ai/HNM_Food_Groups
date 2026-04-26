@@ -14,17 +14,22 @@ export default {
       center: true,
       padding: "2rem",
       screens: {
-        "2xl": "1200px",
+        "2xl": "1240px",
       },
     },
     extend: {
       colors: {
         brand: {
           gold: "#B8A47E",
-          goldDark: "#9E8E6A",
-          dark: "#1a1a1a",
+          goldDark: "#9A8A68",
+          goldLight: "#D4C4A8",
+          black: "#1a1a1a",
+          dark: "#111111",
           cream: "#F8F5F0",
+          cream2: "#F2EDE6",
           gray: "#6B6B6B",
+          grayLight: "#9A9A9A",
+          border: "#E8E2D8",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -33,22 +38,22 @@ export default {
         foreground: "hsl(var(--foreground))",
       },
       fontFamily: {
-        sans: ["Mulish", "sans-serif"],
+        sans: ["DM Sans", "sans-serif"],
         serif: ["Playfair Display", "serif"],
-      },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
         "fade-in": {
-          "0%": { opacity: "0", transform: "translateY(10px)" },
+          "0%": { opacity: "0", transform: "translateY(12px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        "hero-zoom": {
+          "from": { transform: "scale(1.03)" },
+          "to": { transform: "scale(1.08)" },
+        }
       },
       animation: {
-        "fade-in": "fade-in 0.35s ease forwards",
+        "fade-in": "fade-in 0.4s ease forwards",
+        "hero-zoom": "hero-zoom 20s ease-in-out infinite alternate",
       },
     },
   },

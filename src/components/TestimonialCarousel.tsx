@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const quotes = [
-  "WITH A FOCUS ON GETTING COMPANIES FROM STRATEGY TO EXECUTION, WE ARE PARTNERS IN YOUR BRAND'S SUCCESS.",
-  "AT PARKWAY, GROWTH ISN'T JUST ABOUT NUMBERS; IT'S ABOUT RELATIONSHIPS. WE BLEND ADVISORY EXPERTISE WITH OPERATIONAL KNOW-HOW TO HELP FOOD MANUFACTURERS BUILD STRONGER BRANDS, BETTER SYSTEMS, AND LASTING SUCCESS.",
-  "STRATEGIC GROWTH PARTNERS RESHAPING HOW FOOD BRANDS SCALE THROUGH INSIGHT, DATA, AND COLLABORATION.",
-  "PARKWAY'S DIFFERENCE LIES NOT JUST IN THE ADVICE WE PROVIDE, BUT THE DEPTH OF OUR EXPERIENCE — RUNNING BUSINESSES, LEADING SALES TEAMS, SOURCING AND NEGOTIATING MULTI-MILLION DOLLAR CONTRACTS, AND MOST ALWAYS, DELIVERING PROVEN RESULTS."
+  "With a focus on getting companies from strategy to execution, we are partners in your brand's success.",
+  "At Parkway, growth isn't just about numbers; it's about relationships. We blend advisory expertise with operational know-how to help food manufacturers build stronger brands, better systems, and lasting success.",
+  "Strategic growth partners reshaping how food brands scale through insight, data, and collaboration.",
+  "Parkway's difference lies not just in the advice we provide, but the depth of our experience — running businesses, leading sales teams, sourcing and negotiating multi-million dollar contracts, and most always, delivering proven results."
 ];
 
 export const TestimonialCarousel = () => {
@@ -13,43 +14,62 @@ export const TestimonialCarousel = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % quotes.length);
-    }, 5000);
+    }, 6000);
     return () => clearInterval(timer);
   }, []);
 
+  const goToSlide = (index: number) => {
+    setCurrentIndex((index + quotes.length) % quotes.length);
+  };
+
   return (
-    <section className="text-center py-24 px-8 bg-brand-cream">
-      <div className="max-w-[900px] mx-auto">
-        <p className="text-[12px] font-bold tracking-[3px] uppercase text-brand-gold mb-4 text-center">
+    <section className="relative py-24 px-8 bg-brand-cream2 overflow-hidden">
+      <div className="max-w-[900px] mx-auto text-center">
+        <span className="font-sans text-[11px] font-bold tracking-[3px] uppercase text-brand-gold mb-8 block">
           What We Stand For
-        </p>
+        </span>
         
         <div className="relative min-h-[160px] flex items-center justify-center">
           {quotes.map((quote, index) => (
             <div
               key={index}
-              className={`absolute w-full transition-opacity duration-400 ease-in-out ${
+              className={`absolute w-full transition-opacity duration-500 ease-in-out ${
                 index === currentIndex ? "opacity-100" : "opacity-0 pointer-events-none"
               }`}
             >
-              <p className="font-serif text-[clamp(1.1rem,2vw,1.6rem)] leading-[1.5] text-brand-dark">
-                {quote}
+              <p className="font-serif text-[clamp(1.2rem,2.2vw,1.75rem)] leading-[1.55] text-brand-black italic">
+                "{quote}"
               </p>
             </div>
           ))}
         </div>
         
-        <div className="flex justify-center gap-2.5 mt-10">
+        <div className="flex justify-center gap-2 mt-12">
           {quotes.map((_, index) => (
             <button
               key={index}
-              onClick={() => setCurrentIndex(index)}
-              className={`w-2.5 h-2.5 rounded-full border-none transition-all duration-200 cursor-pointer ${
-                index === currentIndex ? "bg-brand-gold scale-125" : "bg-[#ddd] hover:scale-125"
+              onClick={() => goToSlide(index)}
+              className={`w-8 h-[3px] transition-colors duration-300 ${
+                index === currentIndex ? "bg-brand-gold" : "bg-brand-border hover:bg-brand-gold/50"
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />
           ))}
+        </div>
+
+        <div className="flex justify-center gap-4 mt-8">
+          <button 
+            onClick={() => goToSlide(currentIndex - 1)}
+            className="w-11 h-11 rounded-full border-[1.5px] border-brand-border bg-white flex items-center justify-center hover:border-brand-gold hover:text-brand-gold transition-colors"
+          >
+            <ArrowLeft size={16} />
+          </button>
+          <button 
+            onClick={() => goToSlide(currentIndex + 1)}
+            className="w-11 h-11 rounded-full border-[1.5px] border-brand-border bg-white flex items-center justify-center hover:border-brand-gold hover:text-brand-gold transition-colors"
+          >
+            <ArrowRight size={16} />
+          </button>
         </div>
       </div>
     </section>
