@@ -40,6 +40,39 @@ export const AIWidget = () => {
       script.type = "text/javascript";
       document.body.appendChild(script);
     }
+
+    // 2. Scan the widget's Shadow DOM to change ElevenLabs branding to ArivuLabs.ai
+    const modifyBranding = () => {
+      const widget = document.querySelector("elevenlabs-convai");
+      if (!widget || !widget.shadowRoot) return;
+
+      // The branding is usually an anchor tag
+      const links = widget.shadowRoot.querySelectorAll('a');
+      links.forEach(link => {
+        const href = link.getAttribute('href') || '';
+        const text = link.textContent || '';
+        
+        // If it points to ElevenLabs or has ElevenLabs text
+        if (href.includes('elevenlabs') || text.toLowerCase().includes('eleven')) {
+          // Only update if we haven't already
+          if (!link.innerHTML.includes('ArivuLabs.ai')) {
+            // Replace the entire inner HTML (this also removes any ElevenLabs SVG logos)
+            link.innerHTML = '<span style="opacity: 0.8; font-size: 13px;">Powered by </span><strong style="font-weight: 600; font-size: 13px;">ArivuLabs.ai</strong>';
+            link.href = 'https://arivulabs.ai';
+            link.target = '_blank';
+            link.style.textDecoration = 'none';
+            link.style.color = 'inherit';
+            link.style.display = 'flex';
+            link.style.alignItems = 'center';
+            link.style.gap = '4px';
+          }
+        }
+      });
+    };
+
+    // Run interval to catch it when it renders and if it re-renders
+    const interval = setInterval(modifyBranding, 100);
+    return () => clearInterval(interval);
   }, []);
 
   return (
@@ -47,7 +80,7 @@ export const AIWidget = () => {
       {/* Floating Agent Switcher */}
       <div className="fixed bottom-6 left-6 z-[200] bg-white border border-brand-border shadow-[0_8px_30px_rgba(0,0,0,0.08)] rounded-full pl-2 pr-4 py-2 flex items-center gap-2 animate-fade-in transition-all hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
         <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0">
-          <img src={ElevenLabsLogo} alt="ElevenLabs" className="w-6 h-6 object-contain" />
+          <img src={ElevenLabsLogo} alt="ArivuLabs.ai" className="w-6 h-6 object-contain" />
         </div>
         
         <div className="relative flex items-center">
@@ -68,7 +101,7 @@ export const AIWidget = () => {
 
       {/* 
         Using key={activeAgentId} forces React to destroy and recreate the widget element 
-        whenever you switch agents, ensuring ElevenLabs loads the correct one.
+        whenever you switch agents, ensuring the widget loads the correct one.
       */}
       <elevenlabs-convai key={activeAgentId} agent-id={activeAgentId}></elevenlabs-convai>
     </>
