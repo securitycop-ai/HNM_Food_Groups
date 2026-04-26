@@ -174,17 +174,8 @@ const Footer = () => {
       </div>
 
       <div className="max-w-[1240px] mx-auto mt-16 border-t border-white/10 py-6 pb-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-[13px] text-white/40">
+        <div className="text-[13px] text-white/40">
           <p>© 2026 Parkway Food Group. All rights reserved.</p>
-          <span className="hidden sm:inline text-white/20">|</span>
-          <a 
-            href="https://arivulabs.ai" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="text-brand-gold hover:text-white transition-colors font-bold tracking-[1px] uppercase text-[10px]"
-          >
-            Powered by ArivuLabs.ai
-          </a>
         </div>
         <div className="flex gap-6 mt-4 md:mt-0">
           <Link to="#" className="text-[13px] text-white/35 hover:text-white/70 transition-colors">Privacy Policy</Link>

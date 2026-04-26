@@ -26,50 +26,64 @@ export const AIWidget = () => {
       document.body.appendChild(script);
     }
 
-    // 2. Aggressively scan and remove the gray "Powered by" text inside the widget
-    const hideElevenLabsBranding = () => {
+    // 2. Scan the widget's Shadow DOM and REPLACE the ElevenLabs branding with ArivuLabs
+    const modifyElevenLabsBranding = () => {
       const widget = document.querySelector("elevenlabs-convai");
       if (!widget || !widget.shadowRoot) return;
       
-      // Inject CSS fallback to hide their links
-      if (!widget.shadowRoot.getElementById("arivu-css-override")) {
-        const style = document.createElement("style");
-        style.id = "arivu-css-override";
-        style.innerHTML = `
-          a[href*="elevenlabs"],
-          a[href*="elevenlabs.io"],
-          [part="powered-by"] { display: none !important; opacity: 0 !important; pointer-events: none !important; }
-        `;
-        widget.shadowRoot.appendChild(style);
-      }
+      // Clean up the old aggressive hiding script if it's still lingering in the DOM
+      const oldStyle = widget.shadowRoot.getElementById("arivu-css-override");
+      if (oldStyle) oldStyle.remove();
 
-      // Recursively walk the Shadow DOM to find and destroy the gray text
+      // Find the links pointing to elevenlabs and convert them to ArivuLabs
+      const links = widget.shadowRoot.querySelectorAll('a');
+      links.forEach(link => {
+        const href = link.getAttribute('href') || '';
+        // Target the native branding link
+        if (href.includes('elevenlabs') || link.dataset.arivu === "true") {
+          link.dataset.arivu = "true";
+          link.href = "https://arivulabs.ai";
+          link.target = "_blank";
+          
+          // Force styles to exactly match your screenshot (gray text, right-aligned)
+          link.style.cssText = `
+            display: inline-block !important;
+            color: #8c8c8c !important;
+            font-size: 13px !important;
+            text-decoration: none !important;
+            font-family: sans-serif !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+          `;
+          
+          // Inject the exact HTML structure from the screenshot
+          const desiredHTML = 'Powered by <span style="text-decoration: underline;">ArivuLabs</span>';
+          if (link.innerHTML !== desiredHTML) {
+            link.innerHTML = desiredHTML;
+          }
+        }
+      });
+
+      // Hide standalone "Powered by" text nodes if the widget places them outside the link tag
       const walk = (node: Node) => {
-        if (node.nodeType === 3) { // Text node
-          if (node.nodeValue && node.nodeValue.toLowerCase().includes("powered by")) {
+        if (node.nodeType === 3 && node.nodeValue) {
+          const text = node.nodeValue.toLowerCase().trim();
+          if (text === "powered by" || text === "powered by:") {
             const parent = node.parentElement;
-            if (parent && parent.tagName !== 'STYLE' && parent.tagName !== 'SCRIPT') {
+            if (parent && !parent.closest('a[data-arivu="true"]')) {
               parent.style.display = "none";
-              parent.style.opacity = "0";
-              parent.style.visibility = "hidden";
-              if (parent.parentElement && (parent.parentElement.tagName === 'A' || parent.parentElement.tagName === 'DIV')) {
-                  parent.parentElement.style.display = "none";
-              }
             }
           }
-        } else if (node.nodeType === 1) { // Element node
-          const el = node as HTMLElement;
-          if (el.tagName === 'A' && el.getAttribute('href')?.includes('elevenlabs')) {
-              el.style.display = 'none';
-          }
+        } else if (node.nodeType === 1) {
           node.childNodes.forEach(walk);
         }
       };
-
       walk(widget.shadowRoot);
     };
 
-    const interval = setInterval(hideElevenLabsBranding, 250);
+    // Run interval to ensure it catches the element as soon as the widget renders it
+    const interval = setInterval(modifyElevenLabsBranding, 100);
     return () => clearInterval(interval);
   }, []);
 
