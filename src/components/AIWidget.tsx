@@ -20,7 +20,7 @@ const AGENTS = [
   { id: "agent_1401kq5edj19eq9vk4nkzf9greng", name: "Talk to Drew - Website Greeter & Qualifier" },
   { id: "agent_2001kq5f25qyeccak1sh01zdcw5d", name: "Business Assessment Intake" },
   { id: "agent_4201kq5jdgtben1v8cmccvmjs9ng", name: "Investor & Founder Enquiry (Capco)" },
-  { id: "agent_3101kq5jjnesfxnrbvya0p4g2ej1", name: "Lead Follow-Up - Outbound Agent 1" },
+  { id: "agent_3101kq5jjnesfxnrbvya0p4g2ej1", name: "Lead Follow-Up - OB 1" },
   { id: "agent_placeholder_ob2", name: "Cold Manufacturer Outreach - OB-2" },
   { id: "agent_placeholder_ob3", name: "Portfolio & Client Check-In - OB-3" },
   { id: "agent_placeholder_ob4", name: "OB-4 - Re-Engagement (Dormant Leads)" },
