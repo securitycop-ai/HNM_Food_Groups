@@ -26,7 +26,7 @@ const Home = () => {
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
-              to="/contact"
+              to="/assessment"
               className="bg-brand-gold hover:bg-brand-goldDark text-white px-7 py-3.5 rounded font-bold text-[14px] tracking-[0.5px] uppercase transition-colors inline-block"
             >
               Start Your Assessment →
@@ -114,7 +114,7 @@ const Home = () => {
         </p>
         <div className="flex justify-center gap-4 flex-wrap">
           <Link
-            to="/contact"
+            to="/assessment"
             className="bg-white hover:bg-[#f0ede8] text-brand-dark px-7 py-3.5 rounded font-bold text-[14px] tracking-[0.5px] uppercase transition-colors inline-block"
           >
             Start Assessment →
