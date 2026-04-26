@@ -110,18 +110,18 @@ const Header = () => {
 
 const Footer = () => {
   return (
-    <footer className="bg-brand-dark text-white/45 pt-20 px-8 pb-0">
+    <footer className="bg-brand-dark/90 backdrop-blur-xl text-white/45 pt-20 px-8 pb-0">
       <div className="max-w-[1240px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.5fr] gap-12">
         <div>
           <Link to="/" className="inline-flex items-center">
-            <div className="bg-brand-black text-white py-2.5 px-3.5 flex items-center gap-2.5">
+            <div className="bg-white text-brand-dark py-2.5 px-3.5 flex items-center gap-2.5 rounded-sm">
               <Trees size={20} className="text-brand-gold fill-brand-gold" />
               <span className="font-sans font-bold text-[11px] tracking-[2.5px] uppercase">
                 Parkway Food Group
               </span>
             </div>
           </Link>
-          <p className="text-[14px] leading-[1.8] mt-5 max-w-[280px]">
+          <p className="text-[14px] leading-[1.8] mt-5 max-w-[280px] text-white/60">
             Strategic growth partners reshaping how food brands scale through insight, data, and collaboration.
           </p>
         </div>
@@ -129,19 +129,19 @@ const Footer = () => {
         <div>
           <h5 className="font-sans font-bold text-[11px] tracking-[2.5px] uppercase text-brand-gold mb-5">Our Services</h5>
           <ul className="space-y-3">
-            <li><Link to="/capital" className="text-[14px] hover:text-brand-gold transition-colors">Parkway Capco</Link></li>
-            <li><Link to="/consulting" className="text-[14px] hover:text-brand-gold transition-colors">Parkway Food Sales</Link></li>
-            <li><Link to="/advisors" className="text-[14px] hover:text-brand-gold transition-colors">Parkway Advisors</Link></li>
-            <li><Link to="/assessment" className="text-[14px] hover:text-brand-gold transition-colors">Business Assessment</Link></li>
+            <li><Link to="/capital" className="text-[14px] text-white/60 hover:text-brand-gold transition-colors">Parkway Capco</Link></li>
+            <li><Link to="/consulting" className="text-[14px] text-white/60 hover:text-brand-gold transition-colors">Parkway Food Sales</Link></li>
+            <li><Link to="/advisors" className="text-[14px] text-white/60 hover:text-brand-gold transition-colors">Parkway Advisors</Link></li>
+            <li><Link to="/assessment" className="text-[14px] text-white/60 hover:text-brand-gold transition-colors">Business Assessment</Link></li>
           </ul>
         </div>
 
         <div>
           <h5 className="font-sans font-bold text-[11px] tracking-[2.5px] uppercase text-brand-gold mb-5">Company</h5>
           <ul className="space-y-3">
-            <li><Link to="/about" className="text-[14px] hover:text-brand-gold transition-colors">About Us</Link></li>
-            <li><Link to="/news" className="text-[14px] hover:text-brand-gold transition-colors">Industry News</Link></li>
-            <li><Link to="/contact" className="text-[14px] hover:text-brand-gold transition-colors">Contact</Link></li>
+            <li><Link to="/about" className="text-[14px] text-white/60 hover:text-brand-gold transition-colors">About Us</Link></li>
+            <li><Link to="/news" className="text-[14px] text-white/60 hover:text-brand-gold transition-colors">Industry News</Link></li>
+            <li><Link to="/contact" className="text-[14px] text-white/60 hover:text-brand-gold transition-colors">Contact</Link></li>
           </ul>
         </div>
 
@@ -149,32 +149,32 @@ const Footer = () => {
           <h5 className="font-sans font-bold text-[11px] tracking-[2.5px] uppercase text-brand-gold mb-5">Contact</h5>
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <Phone size={14} className="text-white/35 shrink-0" />
-              <a href="tel:1-416-722-1854" className="text-[14px] hover:text-brand-gold transition-colors">1-416-722-1854</a>
+              <Phone size={14} className="text-white/40 shrink-0" />
+              <a href="tel:1-416-722-1854" className="text-[14px] text-white/60 hover:text-brand-gold transition-colors">1-416-722-1854</a>
             </div>
             <div className="flex items-center gap-2.5">
-              <Mail size={14} className="text-white/35 shrink-0" />
-              <a href="mailto:drew@parkwayfoodgroup.com" className="text-[14px] hover:text-brand-gold transition-colors">drew@parkwayfoodgroup.com</a>
+              <Mail size={14} className="text-white/40 shrink-0" />
+              <a href="mailto:drew@parkwayfoodgroup.com" className="text-[14px] text-white/60 hover:text-brand-gold transition-colors">drew@parkwayfoodgroup.com</a>
             </div>
             <div className="flex items-center gap-2.5">
-              <MapPin size={14} className="text-white/35 shrink-0" />
-              <span className="text-[14px]">Toronto, Ontario, Canada</span>
+              <MapPin size={14} className="text-white/40 shrink-0" />
+              <span className="text-[14px] text-white/60">Toronto, Ontario, Canada</span>
             </div>
             <div className="flex items-center gap-2.5 pt-1">
-              <Linkedin size={14} className="text-white/35 shrink-0 fill-current border-none" />
-              <a href="https://linkedin.com/in/andrewhrankin/" target="_blank" rel="noreferrer" className="text-[14px] hover:text-brand-gold transition-colors">Connect with Drew Rankin</a>
+              <Linkedin size={14} className="text-white/40 shrink-0 fill-current border-none" />
+              <a href="https://linkedin.com/in/andrewhrankin/" target="_blank" rel="noreferrer" className="text-[14px] text-white/60 hover:text-brand-gold transition-colors">Connect with Drew Rankin</a>
             </div>
           </div>
         </div>
       </div>
 
       <div className="max-w-[1240px] mx-auto mt-16 border-t border-white/10 py-6 pb-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-[13px] text-white/25">
+        <p className="text-[13px] text-white/35">
           © 2026 Parkway Food Group. All rights reserved.
         </p>
         <div className="flex gap-6">
-          <Link to="#" className="text-[13px] text-white/25 hover:text-white/50 transition-colors">Privacy Policy</Link>
-          <Link to="#" className="text-[13px] text-white/25 hover:text-white/50 transition-colors">Terms of Service</Link>
+          <Link to="#" className="text-[13px] text-white/35 hover:text-white/70 transition-colors">Privacy Policy</Link>
+          <Link to="#" className="text-[13px] text-white/35 hover:text-white/70 transition-colors">Terms of Service</Link>
         </div>
       </div>
     </footer>
@@ -183,9 +183,26 @@ const Footer = () => {
 
 export const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="min-h-screen flex flex-col font-sans text-brand-black bg-white overflow-x-hidden">
+    <div className="min-h-screen flex flex-col font-sans text-brand-black bg-transparent overflow-x-hidden relative z-0">
+      
+      {/* Global Fixed Video Background */}
+      <div className="fixed inset-0 z-[-2]">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src="/Cinematic_Brand_Video_For_Parkway_Food_Group.mp4" type="video/mp4" />
+        </video>
+      </div>
+      
+      {/* Dark Overlay for Readability */}
+      <div className="fixed inset-0 bg-brand-dark/80 z-[-1]"></div>
+
       <Header />
-      <main className="flex-grow">{children}</main>
+      <main className="flex-grow z-10">{children}</main>
       <Footer />
     </div>
   );
