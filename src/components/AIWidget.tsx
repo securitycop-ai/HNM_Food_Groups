@@ -40,31 +40,6 @@ export const AIWidget = () => {
       script.type = "text/javascript";
       document.body.appendChild(script);
     }
-
-    // 2. Scan the widget's Shadow DOM to completely hide branding
-    const hideElevenLabsBranding = () => {
-      const widget = document.querySelector("elevenlabs-convai");
-      if (!widget || !widget.shadowRoot) return;
-
-      // Find the branding link and hide it and its parent container (which holds the "Powered by" text)
-      const links = widget.shadowRoot.querySelectorAll('a');
-      links.forEach(link => {
-        const href = link.getAttribute('href') || '';
-        if (href.includes('elevenlabs') || link.dataset.arivu === "true") {
-          // Hide the link itself
-          link.style.cssText = 'display: none !important; opacity: 0 !important; pointer-events: none !important; visibility: hidden !important;';
-          
-          // Hide the parent element to remove the "Powered by" text
-          if (link.parentElement) {
-            link.parentElement.style.cssText = 'display: none !important; opacity: 0 !important; pointer-events: none !important; visibility: hidden !important; font-size: 0px !important;';
-          }
-        }
-      });
-    };
-
-    // Run interval fast enough to catch it as soon as it renders and keep it hidden
-    const interval = setInterval(hideElevenLabsBranding, 50);
-    return () => clearInterval(interval);
   }, []);
 
   return (
