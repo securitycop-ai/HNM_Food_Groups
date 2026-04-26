@@ -70,9 +70,8 @@ export const AIWidget = () => {
           href="https://arivulabs.ai"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 bg-brand-dark/95 backdrop-blur-md text-brand-gold text-[9px] font-bold tracking-[1.5px] uppercase px-3 py-1.5 rounded-full border border-brand-gold/30 shadow-[0_4px_20px_rgba(0,0,0,0.3)] pointer-events-auto hover:bg-brand-black hover:border-brand-gold/60 transition-all cursor-pointer"
+          className="inline-flex items-center bg-brand-dark/95 backdrop-blur-md text-brand-gold text-[9px] font-bold tracking-[1.5px] uppercase px-4 py-2 rounded-full border border-brand-gold/30 shadow-[0_4px_20px_rgba(0,0,0,0.3)] pointer-events-auto hover:bg-brand-black hover:border-brand-gold/60 transition-all cursor-pointer"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse"></span>
           Powered by ArivuLabs.ai
         </a>
       </div>
