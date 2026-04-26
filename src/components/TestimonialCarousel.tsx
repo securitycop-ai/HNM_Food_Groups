@@ -4,7 +4,7 @@ const quotes = [
   "WITH A FOCUS ON GETTING COMPANIES FROM STRATEGY TO EXECUTION, WE ARE PARTNERS IN YOUR BRAND'S SUCCESS.",
   "AT PARKWAY, GROWTH ISN'T JUST ABOUT NUMBERS; IT'S ABOUT RELATIONSHIPS. WE BLEND ADVISORY EXPERTISE WITH OPERATIONAL KNOW-HOW TO HELP FOOD MANUFACTURERS BUILD STRONGER BRANDS, BETTER SYSTEMS, AND LASTING SUCCESS.",
   "STRATEGIC GROWTH PARTNERS RESHAPING HOW FOOD BRANDS SCALE THROUGH INSIGHT, DATA, AND COLLABORATION.",
-  "PARKWAY'S DIFFERENCE LIES NOT JUST IN THE ADVICE WE PROVIDE, BUT THE DEPTH OF OUR EXPERIENCE - RUNNING BUSINESSES, LEADING SALES TEAMS, SOURCING/NEGOTIATING MULTI-MILLION DOLLAR CONTRACTS, AND MOST ALWAYS, DELIVERING PROVEN RESULTS. NO PROBLEM IS TOO COMPLEX FOR OUR TEAM AND NETWORK OF INDUSTRY PROFESSIONALS."
+  "PARKWAY'S DIFFERENCE LIES NOT JUST IN THE ADVICE WE PROVIDE, BUT THE DEPTH OF OUR EXPERIENCE — RUNNING BUSINESSES, LEADING SALES TEAMS, SOURCING AND NEGOTIATING MULTI-MILLION DOLLAR CONTRACTS, AND MOST ALWAYS, DELIVERING PROVEN RESULTS."
 ];
 
 export const TestimonialCarousel = () => {
@@ -13,40 +13,45 @@ export const TestimonialCarousel = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % quotes.length);
-    }, 6000);
+    }, 5000);
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-6 py-24 text-center">
-      <div className="relative min-h-[180px] flex items-center justify-center">
-        {quotes.map((quote, index) => (
-          <div
-            key={index}
-            className={`absolute transition-all duration-700 ease-in-out w-full ${
-              index === currentIndex
-                ? "opacity-100 translate-y-0 relative"
-                : "opacity-0 translate-y-4 absolute inset-0 pointer-events-none"
-            }`}
-          >
-            <h3 className="font-serif text-xl md:text-3xl leading-snug text-brand-dark font-medium uppercase tracking-wide">
-              "{quote}"
-            </h3>
-          </div>
-        ))}
+    <section className="text-center py-24 px-8 bg-brand-cream">
+      <div className="max-w-[900px] mx-auto">
+        <p className="text-[12px] font-bold tracking-[3px] uppercase text-brand-gold mb-4 text-center">
+          What We Stand For
+        </p>
+        
+        <div className="relative min-h-[160px] flex items-center justify-center">
+          {quotes.map((quote, index) => (
+            <div
+              key={index}
+              className={`absolute w-full transition-opacity duration-400 ease-in-out ${
+                index === currentIndex ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+            >
+              <p className="font-serif text-[clamp(1.1rem,2vw,1.6rem)] leading-[1.5] text-brand-dark">
+                {quote}
+              </p>
+            </div>
+          ))}
+        </div>
+        
+        <div className="flex justify-center gap-2.5 mt-10">
+          {quotes.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={`w-2.5 h-2.5 rounded-full border-none transition-all duration-200 cursor-pointer ${
+                index === currentIndex ? "bg-brand-gold scale-125" : "bg-[#ddd] hover:scale-125"
+              }`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
+        </div>
       </div>
-      <div className="flex justify-center gap-3 mt-12">
-        {quotes.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentIndex(index)}
-            className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-              index === currentIndex ? "bg-brand-gold w-8" : "bg-gray-300 hover:bg-brand-gold/50"
-            }`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
-      </div>
-    </div>
+    </section>
   );
 };
