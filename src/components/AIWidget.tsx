@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Bot, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import ElevenLabsLogo from "../assets/elevenlabs-logo.png";
 
 declare global {
   namespace JSX {
@@ -14,9 +15,9 @@ declare global {
   }
 }
 
-// You can give me the names and IDs for your 6 agents and I'll update this list!
+// You can give me the names and IDs for your other 5 agents and I'll update this list!
 const AGENTS = [
-  { id: "agent_1401kq5edj19eq9vk4nkzf9greng", name: "Default Agent" },
+  { id: "agent_1401kq5edj19eq9vk4nkzf9greng", name: "Talk to Drew - Website Greeter & Qualifier" },
   { id: "agent_placeholder_2", name: "Sales Agent" },
   { id: "agent_placeholder_3", name: "Support Agent" },
   { id: "agent_placeholder_4", name: "Consulting Agent" },
@@ -82,16 +83,16 @@ export const AIWidget = () => {
   return (
     <>
       {/* Floating Agent Switcher */}
-      <div className="fixed bottom-6 left-6 z-[200] bg-white border border-brand-border shadow-[0_8px_30px_rgba(0,0,0,0.08)] rounded-full px-4 py-2 flex items-center gap-3 animate-fade-in transition-all hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
-        <div className="w-7 h-7 rounded-full bg-brand-gold/15 flex items-center justify-center shrink-0">
-          <Bot size={15} className="text-brand-gold" />
+      <div className="fixed bottom-6 left-6 z-[200] bg-white border border-brand-border shadow-[0_8px_30px_rgba(0,0,0,0.08)] rounded-full pl-2 pr-4 py-2 flex items-center gap-2 animate-fade-in transition-all hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
+        <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0">
+          <img src={ElevenLabsLogo} alt="ElevenLabs" className="w-6 h-6 object-contain" />
         </div>
         
         <div className="relative flex items-center">
           <select 
             value={activeAgentId}
             onChange={(e) => setActiveAgentId(e.target.value)}
-            className="appearance-none bg-transparent border-none text-[12px] font-bold tracking-[1px] uppercase text-brand-dark outline-none cursor-pointer pr-6 py-1 z-10 relative"
+            className="appearance-none bg-transparent border-none text-[12px] font-bold tracking-[1px] uppercase text-brand-dark outline-none cursor-pointer pr-6 py-1 z-10 relative max-w-[200px] truncate"
           >
             {AGENTS.map((agent) => (
               <option key={agent.id} value={agent.id}>
