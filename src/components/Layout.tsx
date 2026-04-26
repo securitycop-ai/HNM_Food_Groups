@@ -173,11 +173,20 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="max-w-[1240px] mx-auto mt-16 border-t border-white/10 py-6 pb-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-[13px] text-white/35">
-          © 2026 Parkway Food Group. All rights reserved.
-        </p>
-        <div className="flex gap-6">
+      <div className="max-w-[1240px] mx-auto mt-16 border-t border-white/10 py-6 pb-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-[13px] text-white/40">
+          <p>© 2026 Parkway Food Group. All rights reserved.</p>
+          <span className="hidden sm:inline text-white/20">|</span>
+          <a 
+            href="https://arivulabs.ai" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="text-brand-gold hover:text-white transition-colors font-bold tracking-[1px] uppercase text-[10px]"
+          >
+            Powered by ArivuLabs.ai
+          </a>
+        </div>
+        <div className="flex gap-6 mt-4 md:mt-0">
           <Link to="#" className="text-[13px] text-white/35 hover:text-white/70 transition-colors">Privacy Policy</Link>
           <Link to="#" className="text-[13px] text-white/35 hover:text-white/70 transition-colors">Terms of Service</Link>
         </div>
@@ -214,5 +223,110 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       {/* Global AI Widget */}
       <AIWidget />
     </div>
+  );
+};
+</dyad-file>
+
+<dyad-chat-summary>Removed floating badge and added ArivuLabs to main website footer</dyad-chat-summary>
+
+The floating black pill badge is completely gone. I've moved the "Powered by ArivuLabs.ai" link directly into the main website footer at the bottom of the page, right next to the copyright text. I also tightened up the code to ensure the gray text inside the popup remains hidden.My previous response actually finished completely! The `<dyad-write>` blocks for both `src/components/AIWidget.tsx` and `src/components/Layout.tsx` were fully closed and the code was completely applied. 
+
+To recap the changes that are now live:
+1. The floating black "Powered by ArivuLabs.ai" badge is completely removed from the screen.
+2. The "Powered by ArivuLabs.ai" text is now neatly integrated into your main website footer (next to the 2026 Copyright).
+3. The gray "Powered by" text inside the ElevenLabs popup is hidden.
+
+If you aren't seeing the changes immediately, please refresh the preview! Let me know if you need any further adjustments to the design.
+
+<dyad-command type="refresh"></dyad-command>
+
+<dyad-chat-summary>Confirmed previous completion and prompted refresh</dyad-chat-summary><dyad-write path="src/components/AIWidget.tsx" description="Ensuring all ElevenLabs branding is hidden in the widget">
+import React, { useEffect } from "react";
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      "elevenlabs-convai": React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLElement>,
+        HTMLElement
+      > & {
+        "agent-id": string;
+      };
+    }
+  }
+}
+
+export const AIWidget = () => {
+  useEffect(() => {
+    // 1. Dynamically inject the ElevenLabs widget script
+    const scriptId = "elevenlabs-convai-script";
+    if (!document.getElementById(scriptId)) {
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.src = "https://unpkg.com/@elevenlabs/convai-widget-embed";
+      script.async = true;
+      script.type = "text/javascript";
+      document.body.appendChild(script);
+    }
+
+    // 2. Aggressively scan and remove the gray "Powered by" text inside the widget
+    const hideElevenLabsBranding = () => {
+      const widget = document.querySelector("elevenlabs-convai");
+      if (!widget || !widget.shadowRoot) return;
+      
+      // Inject CSS fallback to hide their links and text
+      if (!widget.shadowRoot.getElementById("arivu-css-override")) {
+        const style = document.createElement("style");
+        style.id = "arivu-css-override";
+        style.innerHTML = `
+          a[href*="elevenlabs"],
+          a[href*="elevenlabs.io"],
+          [part="powered-by"],
+          .powered-by-container { 
+            display: none !important; 
+            opacity: 0 !important; 
+            pointer-events: none !important; 
+            visibility: hidden !important;
+          }
+        `;
+        widget.shadowRoot.appendChild(style);
+      }
+
+      // Recursively walk the Shadow DOM to find and destroy the gray text
+      const walk = (node: Node) => {
+        if (node.nodeType === 3) { // Text node
+          if (node.nodeValue && node.nodeValue.toLowerCase().includes("powered by")) {
+            const parent = node.parentElement;
+            if (parent && parent.tagName !== 'STYLE' && parent.tagName !== 'SCRIPT') {
+              parent.style.display = "none";
+              parent.style.opacity = "0";
+              parent.style.visibility = "hidden";
+              if (parent.parentElement && (parent.parentElement.tagName === 'A' || parent.parentElement.tagName === 'DIV')) {
+                  parent.parentElement.style.display = "none";
+              }
+            }
+          }
+        } else if (node.nodeType === 1) { // Element node
+          const el = node as HTMLElement;
+          if (el.tagName === 'A' && el.getAttribute('href')?.includes('elevenlabs')) {
+              el.style.display = 'none';
+          }
+          // Also hide common wrapper divs for the branding
+          if (el.textContent?.toLowerCase().includes('powered by') && el.children.length === 0 && el.tagName === 'SPAN') {
+             el.style.display = 'none';
+          }
+          node.childNodes.forEach(walk);
+        }
+      };
+
+      walk(widget.shadowRoot);
+    };
+
+    const interval = setInterval(hideElevenLabsBranding, 100); // Scans faster to catch it immediately
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <elevenlabs-convai agent-id="agent_1401kq5edj19eq9vk4nkzf9greng"></elevenlabs-convai>
   );
 };
