@@ -15,10 +15,10 @@ declare global {
   }
 }
 
-// You can give me the names and IDs for your other 5 agents and I'll update this list!
+// You can give me the names and IDs for your other 4 agents and I'll update this list!
 const AGENTS = [
   { id: "agent_1401kq5edj19eq9vk4nkzf9greng", name: "Talk to Drew - Website Greeter & Qualifier" },
-  { id: "agent_placeholder_2", name: "Sales Agent" },
+  { id: "agent_2001kq5f25qyeccak1sh01zdcw5d", name: "Business Assessment Intake" },
   { id: "agent_placeholder_3", name: "Support Agent" },
   { id: "agent_placeholder_4", name: "Consulting Agent" },
   { id: "agent_placeholder_5", name: "Finance Agent" },
