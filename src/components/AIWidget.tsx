@@ -56,15 +56,30 @@ export const AIWidget = () => {
         if (href.includes('elevenlabs') || text.toLowerCase().includes('eleven')) {
           // Only update if we haven't already
           if (!link.innerHTML.includes('ArivuLabs.ai')) {
-            // Replace the entire inner HTML (this also removes any ElevenLabs SVG logos)
-            link.innerHTML = '<span style="opacity: 0.8; font-size: 13px;">Powered by </span><strong style="font-weight: 600; font-size: 13px;">ArivuLabs.ai</strong>';
+            // Remove the extra "Powered by" and just use the brand name
+            link.innerHTML = '<strong style="font-weight: 600; font-size: 13px;">ArivuLabs.ai</strong>';
             link.href = 'https://arivulabs.ai';
             link.target = '_blank';
             link.style.textDecoration = 'none';
             link.style.color = 'inherit';
-            link.style.display = 'flex';
-            link.style.alignItems = 'center';
-            link.style.gap = '4px';
+            
+            // Fix the layout to make "Powered by" and "ArivuLabs.ai" sit on the same line
+            const parent = link.parentElement;
+            if (parent) {
+              parent.style.display = 'flex';
+              parent.style.flexDirection = 'row';
+              parent.style.alignItems = 'center';
+              parent.style.justifyContent = 'center';
+              parent.style.gap = '5px';
+              link.style.margin = '0';
+              
+              // Remove any margins on siblings that might cause stacking
+              Array.from(parent.children).forEach(child => {
+                if (child instanceof HTMLElement) {
+                  child.style.margin = '0';
+                }
+              });
+            }
           }
         }
       });
