@@ -23,7 +23,7 @@ const AGENTS = [
   { id: "agent_3101kq5jjnesfxnrbvya0p4g2ej1", name: "Lead Follow-Up - OB 1" },
   { id: "agent_placeholder_ob2", name: "Cold Manufacturer Outreach - OB-2" },
   { id: "agent_placeholder_ob3", name: "Portfolio & Client Check-In - OB-3" },
-  { id: "agent_placeholder_ob4", name: "OB-4 - Re-Engagement (Dormant Leads)" },
+  { id: "agent_placeholder_ob4", name: "RE-ENGAGEMENT (DORMANT LEADS) - OB - 4" },
 ];
 
 export const AIWidget = () => {
