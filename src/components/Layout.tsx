@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Trees, Phone, Mail, MapPin, Linkedin } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AIWidget } from "./AIWidget";
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -209,6 +210,9 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       {/* Added top padding because header is now fixed */}
       <main className="flex-grow z-10">{children}</main>
       <Footer />
+      
+      {/* Global AI Widget */}
+      <AIWidget />
     </div>
   );
 };
