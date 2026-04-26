@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 
-// Tell TypeScript about the custom ElevenLabs element
 declare global {
   namespace JSX {
     interface IntrinsicElements {
@@ -16,7 +15,7 @@ declare global {
 
 export const AIWidget = () => {
   useEffect(() => {
-    // Dynamically inject the ElevenLabs widget script if it doesn't exist
+    // 1. Dynamically inject the ElevenLabs widget script
     const scriptId = "elevenlabs-convai-script";
     if (!document.getElementById(scriptId)) {
       const script = document.createElement("script");
@@ -26,6 +25,38 @@ export const AIWidget = () => {
       script.type = "text/javascript";
       document.body.appendChild(script);
     }
+
+    // 2. Inject CSS into the widget's Shadow DOM to hide "Powered by ElevenLabs"
+    const hideElevenLabsBranding = () => {
+      const widget = document.querySelector("elevenlabs-convai");
+      if (widget && widget.shadowRoot) {
+        if (widget.shadowRoot.getElementById("arivu-branding-override")) return;
+        
+        const style = document.createElement("style");
+        style.id = "arivu-branding-override";
+        style.innerHTML = `
+          /* Target and hide ElevenLabs logos, links, and branding text */
+          a[href*="elevenlabs"], 
+          [class*="brand"], 
+          [class*="Brand"],
+          [class*="powered-by"] {
+            display: none !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            visibility: hidden !important;
+          }
+        `;
+        widget.shadowRoot.appendChild(style);
+      }
+    };
+
+    // Attempt to hide branding repeatedly as the widget initializes its DOM
+    const interval = setInterval(hideElevenLabsBranding, 300);
+    
+    // Stop checking after 10 seconds (widget should be fully loaded)
+    setTimeout(() => clearInterval(interval), 10000);
+
+    return () => clearInterval(interval);
   }, []);
 
   return (
@@ -36,7 +67,7 @@ export const AIWidget = () => {
       {/* ArivuLabs.ai Branding Badge */}
       <div className="fixed bottom-[105px] right-6 z-[9998] animate-fade-in pointer-events-none">
         <a 
-          href="#"
+          href="https://arivulabs.ai"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 bg-brand-dark/95 backdrop-blur-md text-brand-gold text-[9px] font-bold tracking-[1.5px] uppercase px-3 py-1.5 rounded-full border border-brand-gold/30 shadow-[0_4px_20px_rgba(0,0,0,0.3)] pointer-events-auto hover:bg-brand-black hover:border-brand-gold/60 transition-all cursor-pointer"
