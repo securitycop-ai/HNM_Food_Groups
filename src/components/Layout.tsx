@@ -30,14 +30,16 @@ const Header = () => {
   return (
     <>
       <header className={cn(
-        "sticky top-0 z-[200] w-full bg-white/95 backdrop-blur-md border-b border-brand-border transition-shadow duration-300",
-        isScrolled && "shadow-[0_2px_30px_rgba(0,0,0,0.08)]"
+        "fixed top-0 left-0 right-0 z-[200] w-full transition-all duration-300 border-b",
+        isScrolled 
+          ? "bg-brand-dark/95 backdrop-blur-md border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] py-0" 
+          : "bg-transparent border-transparent py-2"
       )}>
         <div className="max-w-[1240px] mx-auto px-8 h-[76px] flex items-center justify-between">
           <Link to="/" className="flex items-center flex-shrink-0" onClick={closeMenu}>
-            <div className="bg-brand-black text-white py-2.5 px-3.5 flex items-center gap-2.5">
-              <Trees size={20} className="text-brand-gold fill-brand-gold" />
-              <span className="font-sans font-bold text-[11px] tracking-[2.5px] uppercase whitespace-nowrap">
+            <div className="flex items-center gap-2.5">
+              <Trees size={22} className="text-brand-gold fill-brand-gold" />
+              <span className="font-sans font-bold text-[12px] tracking-[2.5px] uppercase text-white whitespace-nowrap drop-shadow-md">
                 Parkway Food Group
               </span>
             </div>
@@ -50,8 +52,10 @@ const Header = () => {
                 key={link.path}
                 to={link.path}
                 className={cn(
-                  "px-3.5 py-2 text-[12.5px] font-semibold tracking-[0.8px] uppercase transition-colors whitespace-nowrap hover:text-brand-gold rounded",
-                  location.pathname === link.path ? "text-brand-gold" : "text-brand-black"
+                  "px-3.5 py-2 text-[12.5px] font-semibold tracking-[0.8px] uppercase transition-colors whitespace-nowrap rounded",
+                  location.pathname === link.path 
+                    ? "text-brand-gold" 
+                    : "text-white/85 hover:text-white"
                 )}
               >
                 {link.name}
@@ -59,7 +63,7 @@ const Header = () => {
             ))}
             <Link
               to="/assessment"
-              className="ml-3 bg-brand-gold hover:bg-brand-goldDark text-white px-5 py-2.5 rounded text-[12.5px] font-bold tracking-[0.8px] uppercase transition-colors whitespace-nowrap"
+              className="ml-3 bg-brand-gold hover:bg-brand-goldDark text-white px-5 py-2.5 rounded text-[12.5px] font-bold tracking-[0.8px] uppercase transition-colors whitespace-nowrap shadow-lg"
             >
               Start Assessment
             </Link>
@@ -71,16 +75,16 @@ const Header = () => {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Menu"
           >
-            <span className={cn("w-[22px] h-[1.5px] bg-brand-black transition-all", isMobileMenuOpen && "transform rotate-45 translate-y-[6.5px]")}></span>
-            <span className={cn("w-[22px] h-[1.5px] bg-brand-black transition-all", isMobileMenuOpen && "opacity-0")}></span>
-            <span className={cn("w-[22px] h-[1.5px] bg-brand-black transition-all", isMobileMenuOpen && "transform -rotate-45 -translate-y-[6.5px]")}></span>
+            <span className={cn("w-[22px] h-[1.5px] bg-white transition-all", isMobileMenuOpen && "transform rotate-45 translate-y-[6.5px]")}></span>
+            <span className={cn("w-[22px] h-[1.5px] bg-white transition-all", isMobileMenuOpen && "opacity-0")}></span>
+            <span className={cn("w-[22px] h-[1.5px] bg-white transition-all", isMobileMenuOpen && "transform -rotate-45 -translate-y-[6.5px]")}></span>
           </button>
         </div>
       </header>
 
       {/* Mobile Nav */}
       <div className={cn(
-        "fixed inset-0 top-[76px] bg-white z-[199] flex flex-col px-8 py-8 overflow-y-auto transition-opacity duration-300 lg:hidden",
+        "fixed inset-0 top-[76px] bg-brand-dark/98 backdrop-blur-xl z-[199] flex flex-col px-8 py-8 overflow-y-auto transition-opacity duration-300 lg:hidden border-t border-white/10",
         isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
       )}>
         {navLinks.map((link) => (
@@ -89,8 +93,8 @@ const Header = () => {
             to={link.path}
             onClick={closeMenu}
             className={cn(
-              "py-4 text-[15px] font-semibold tracking-[0.5px] uppercase border-b border-brand-border",
-              location.pathname === link.path ? "text-brand-gold" : "text-brand-black"
+              "py-4 text-[15px] font-semibold tracking-[0.5px] uppercase border-b border-white/10",
+              location.pathname === link.path ? "text-brand-gold" : "text-white/90"
             )}
           >
             {link.name}
@@ -99,7 +103,7 @@ const Header = () => {
         <Link
           to="/assessment"
           onClick={closeMenu}
-          className="mt-8 bg-brand-gold hover:bg-brand-goldDark text-white text-center p-4 rounded text-[14px] font-bold tracking-[0.8px] uppercase transition-colors"
+          className="mt-8 bg-brand-gold hover:bg-brand-goldDark text-white text-center p-4 rounded text-[14px] font-bold tracking-[0.8px] uppercase transition-colors shadow-lg"
         >
           Start Business Assessment
         </Link>
@@ -114,7 +118,7 @@ const Footer = () => {
       <div className="max-w-[1240px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.5fr] gap-12">
         <div>
           <Link to="/" className="inline-flex items-center">
-            <div className="bg-white text-brand-dark py-2.5 px-3.5 flex items-center gap-2.5 rounded-sm">
+            <div className="bg-white/10 backdrop-blur-md border border-white/10 text-white py-2.5 px-3.5 flex items-center gap-2.5 rounded-sm">
               <Trees size={20} className="text-brand-gold fill-brand-gold" />
               <span className="font-sans font-bold text-[11px] tracking-[2.5px] uppercase">
                 Parkway Food Group
@@ -202,6 +206,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       <div className="fixed inset-0 bg-brand-dark/80 z-[-1]"></div>
 
       <Header />
+      {/* Added top padding because header is now fixed */}
       <main className="flex-grow z-10">{children}</main>
       <Footer />
     </div>
