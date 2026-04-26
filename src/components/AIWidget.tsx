@@ -41,43 +41,29 @@ export const AIWidget = () => {
       document.body.appendChild(script);
     }
 
-    // 2. Scan the widget's Shadow DOM to update branding
-    const modifyElevenLabsBranding = () => {
+    // 2. Scan the widget's Shadow DOM to completely hide branding
+    const hideElevenLabsBranding = () => {
       const widget = document.querySelector("elevenlabs-convai");
       if (!widget || !widget.shadowRoot) return;
 
-      // Update the link itself
+      // Find the branding link and hide it and its parent container (which holds the "Powered by" text)
       const links = widget.shadowRoot.querySelectorAll('a');
       links.forEach(link => {
         const href = link.getAttribute('href') || '';
         if (href.includes('elevenlabs') || link.dataset.arivu === "true") {
-          link.dataset.arivu = "true";
-          link.href = "https://arivulabs.ai";
-          link.target = "_blank";
+          // Hide the link itself
+          link.style.cssText = 'display: none !important; opacity: 0 !important; pointer-events: none !important; visibility: hidden !important;';
           
-          // Style the link itself to have the underline and correct color
-          link.style.cssText = `
-            display: inline-block !important;
-            color: #8c8c8c !important;
-            font-size: 13px !important;
-            text-decoration: underline !important;
-            font-family: sans-serif !important;
-            opacity: 1 !important;
-            visibility: visible !important;
-            pointer-events: auto !important;
-          `;
-          
-          // Only replace "ElevenLabs" with "ArivuLabs". 
-          // The widget will provide the "Powered by " natively.
-          if (link.innerHTML !== "ArivuLabs") {
-            link.innerHTML = "ArivuLabs";
+          // Hide the parent element to remove the "Powered by" text
+          if (link.parentElement) {
+            link.parentElement.style.cssText = 'display: none !important; opacity: 0 !important; pointer-events: none !important; visibility: hidden !important; font-size: 0px !important;';
           }
         }
       });
     };
 
-    // Run interval fast enough to catch it as soon as it renders
-    const interval = setInterval(modifyElevenLabsBranding, 50);
+    // Run interval fast enough to catch it as soon as it renders and keep it hidden
+    const interval = setInterval(hideElevenLabsBranding, 50);
     return () => clearInterval(interval);
   }, []);
 
