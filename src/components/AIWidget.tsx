@@ -15,19 +15,30 @@ declare global {
   }
 }
 
-// You can give me the real IDs for these outbound agents later when you have them!
-const AGENTS = [
-  { id: "agent_1401kq5edj19eq9vk4nkzf9greng", name: "Talk to Drew - Website Greeter & Qualifier" },
-  { id: "agent_2001kq5f25qyeccak1sh01zdcw5d", name: "Business Assessment Intake" },
-  { id: "agent_4201kq5jdgtben1v8cmccvmjs9ng", name: "Investor & Founder Enquiry (Capco)" },
-  { id: "agent_3101kq5jjnesfxnrbvya0p4g2ej1", name: "Lead Follow-Up - OB 1" },
-  { id: "agent_0401kq61b1t1e1y8m156y9sn73qz", name: "COLD MANUFACTURER OUTREACH - OB - 2" },
-  { id: "agent_4801kq61nyaves7t2a5ens16akas", name: "PORTFOLIO & CLIENT CHECK-IN - OB - 3" },
-  { id: "agent_6101kq61z208e1988vzx428xnqj8", name: "RE-ENGAGEMENT (DORMANT LEADS) - OB - 4" },
+// Grouping agents into Inbound and Outbound categories
+const AGENT_GROUPS = [
+  {
+    label: "Inbound Agents",
+    agents: [
+      { id: "agent_1401kq5edj19eq9vk4nkzf9greng", name: "Talk to Drew - Website Greeter & Qualifier" },
+      { id: "agent_2001kq5f25qyeccak1sh01zdcw5d", name: "Business Assessment Intake" },
+      { id: "agent_4201kq5jdgtben1v8cmccvmjs9ng", name: "Investor & Founder Enquiry (Capco)" },
+    ]
+  },
+  {
+    label: "Outbound Agents",
+    agents: [
+      { id: "agent_3101kq5jjnesfxnrbvya0p4g2ej1", name: "Lead Follow-Up - OB 1" },
+      { id: "agent_0401kq61b1t1e1y8m156y9sn73qz", name: "COLD MANUFACTURER OUTREACH - OB - 2" },
+      { id: "agent_4801kq61nyaves7t2a5ens16akas", name: "PORTFOLIO & CLIENT CHECK-IN - OB - 3" },
+      { id: "agent_6101kq61z208e1988vzx428xnqj8", name: "RE-ENGAGEMENT (DORMANT LEADS) - OB - 4" },
+    ]
+  }
 ];
 
 export const AIWidget = () => {
-  const [activeAgentId, setActiveAgentId] = useState(AGENTS[0].id);
+  // Set default to the first agent in the first group
+  const [activeAgentId, setActiveAgentId] = useState(AGENT_GROUPS[0].agents[0].id);
 
   useEffect(() => {
     // 1. Dynamically inject the ElevenLabs widget script
@@ -80,12 +91,16 @@ export const AIWidget = () => {
           <select 
             value={activeAgentId}
             onChange={(e) => setActiveAgentId(e.target.value)}
-            className="appearance-none bg-transparent border-none text-[12px] font-bold tracking-[1px] uppercase text-brand-dark outline-none cursor-pointer pr-6 py-1 z-10 relative max-w-[200px] truncate"
+            className="appearance-none bg-transparent border-none text-[12px] font-bold tracking-[1px] uppercase text-brand-dark outline-none cursor-pointer pr-6 py-1 z-10 relative max-w-[200px] sm:max-w-[280px] truncate"
           >
-            {AGENTS.map((agent) => (
-              <option key={agent.id} value={agent.id}>
-                {agent.name}
-              </option>
+            {AGENT_GROUPS.map((group) => (
+              <optgroup key={group.label} label={group.label} className="font-bold text-brand-gray bg-brand-cream/50 uppercase tracking-[1px]">
+                {group.agents.map((agent) => (
+                  <option key={agent.id} value={agent.id} className="font-medium text-brand-dark normal-case tracking-normal py-1">
+                    {agent.name}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
           <ChevronDown size={14} className="text-brand-gray absolute right-0 pointer-events-none z-0" />
