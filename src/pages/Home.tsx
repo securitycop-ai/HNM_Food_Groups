@@ -1,129 +1,111 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { TrendingUp, Users, Target, Shield, Zap, Award } from "lucide-react";
-import { TestimonialCarousel } from "@/components/TestimonialCarousel";
+import { Leaf, ShieldCheck, Zap, Heart, ArrowRight } from "lucide-react";
 
 const Home = () => {
-  const clients = [
-    "Artisan Bake Co.", "NutriCore Foods", "Golden Harvest", "Prairie Mills", 
-    "Sunrise Bakery", "Peak Foods", "Nature's Best", "Crestwood", 
-    "Alpine Snacks", "Urban Kitchen", "Fieldstone Foods", "Summit Brands"
-  ];
-
   return (
-    <div className="animate-fade-in">
-      {/* HERO */}
-      <section className="relative min-h-[88vh] flex items-center py-20 px-0 md:py-0">
-        <div className="relative z-10 max-w-[1200px] mx-auto px-8 w-full">
-          <p className="text-[clamp(13px,1.5vw,16px)] text-white/80 max-w-[600px] leading-[1.7] mb-2 font-medium tracking-[0.5px] uppercase">
-            Strategic Growth Partners
-          </p>
-          <h1 className="font-serif text-[clamp(2.5rem,5vw,4.5rem)] text-white leading-[1.05] tracking-[-1px] max-w-[780px] mb-6">
-            TOGETHER, WE FUEL YOUR BRAND'S NEXT PHASE OF <span className="text-brand-gold">SUCCESS.</span>
+    <div className="pt-[76px]">
+      {/* Hero */}
+      <section className="min-h-[92vh] flex items-center justify-center px-8 relative overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full opacity-10"
+            style={{ background: "radial-gradient(circle, #f5e3b1 0%, transparent 70%)" }} />
+        </div>
+        <div className="max-w-[1240px] mx-auto text-center z-10">
+          <div className="inline-flex items-center gap-2 bg-[#f5e3b1]/10 border border-[#f5e3b1]/20 rounded-full px-4 py-2 mb-8">
+            <Leaf size={14} className="text-[#f5e3b1]" />
+            <span className="text-[#f5e3b1] text-[12px] font-semibold tracking-[1.5px] uppercase">Clean Label · Naturally Sourced · UK Made</span>
+          </div>
+          <h1 className="font-serif text-5xl md:text-7xl font-bold text-white leading-[1.1] mb-6">
+            Pure Goodness<br />
+            <span className="text-[#f5e3b1]">for All</span>
           </h1>
-          <p className="text-[clamp(13px,1.5vw,16px)] text-white/80 max-w-[600px] leading-[1.7] mb-10 font-medium tracking-[0.5px] uppercase">
-            STRATEGIC GROWTH PARTNERS RESHAPING HOW FOOD BRANDS SCALE THROUGH INSIGHT, DATA, AND COLLABORATION.
+          <p className="text-white/70 text-lg md:text-xl max-w-[580px] mx-auto mb-10 leading-relaxed">
+            Naturally sourced, additive-free breakfast cereals crafted for modern nutritional standards and inspired by global culinary traditions.
           </p>
-          <div className="flex flex-wrap gap-4">
-            <Link
-              to="/assessment"
-              className="bg-brand-gold hover:bg-brand-goldDark text-white px-7 py-3.5 rounded font-bold text-[14px] tracking-[0.5px] uppercase transition-colors inline-block"
-            >
-              Start Your Assessment →
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/products"
+              className="inline-flex items-center gap-2 bg-[#f5e3b1] text-[#1a0800] px-8 py-4 rounded font-bold text-[13px] tracking-[0.8px] uppercase hover:bg-white transition-colors shadow-lg">
+              Explore Products <ArrowRight size={16} />
             </Link>
-            <Link
-              to="/about"
-              className="bg-transparent hover:bg-white text-white hover:text-brand-dark border-2 border-white px-7 py-3.5 rounded font-bold text-[14px] tracking-[0.5px] uppercase transition-all inline-block"
-            >
-              Learn More
+            <Link to="/about"
+              className="inline-flex items-center gap-2 border border-[#f5e3b1]/40 text-[#f5e3b1] px-8 py-4 rounded font-bold text-[13px] tracking-[0.8px] uppercase hover:border-[#f5e3b1] transition-colors">
+              Our Story
             </Link>
           </div>
         </div>
       </section>
 
-      {/* THREE DIVISIONS */}
-      <section className="py-20 px-8 bg-brand-cream">
-        <div className="max-w-[1200px] mx-auto">
-          <p className="text-[12px] font-bold tracking-[3px] uppercase text-brand-gold mb-4">Our Divisions</p>
-          <h2 className="font-serif text-[clamp(2rem,3.5vw,3rem)] leading-[1.1] mb-4">Three Divisions, One Vision</h2>
-          <p className="text-[16px] text-brand-gray max-w-[580px] leading-[1.7]">
-            A comprehensive approach to food industry growth and value creation.
-          </p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+      {/* Value Props */}
+      <section className="py-24 px-8 border-t border-white/10">
+        <div className="max-w-[1240px] mx-auto">
+          <div className="text-center mb-16">
+            <p className="text-[#f5e3b1] text-[11px] font-bold tracking-[2.5px] uppercase mb-3">Why HNM</p>
+            <h2 className="font-serif text-4xl text-white">Ingredients You Can Trust</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              {
-                title: "Parkway Capco",
-                desc: "A private investment firm with a sector-focus on high-potential food manufacturers. We partner with owner-operated businesses to help them scale to the next level. Our investments are active, hands-on, and focused on value creation through growing the top line and making businesses more efficient.",
-                link: "/capital",
-                icon: <Award size={28} className="text-white" />
-              },
-              {
-                title: "Parkway Food Sales",
-                desc: "A next-generation sales brokerage that drives sales volumes at key retailers and foodservice distributors. We don't just deliver sales – we partner with our food manufacturing clients to drive success at every stage. From commercialization to full-scale execution, we collaborate closely with your team.",
-                link: "/consulting",
-                icon: <TrendingUp size={28} className="text-white" />
-              },
-              {
-                title: "Parkway Advisors",
-                desc: "A boutique management consultancy with a foundation in operational execution and delivering exceptional results. We bring decades of hands-on food industry experience to every engagement.",
-                link: "/advisors",
-                icon: <Target size={28} className="text-white" />
-              }
-            ].map((div, i) => (
-              <Link key={i} to={div.link} className="bg-white rounded-[16px] p-10 shadow-[0_2px_20px_rgba(0,0,0,0.07)] hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] transition-all duration-250 cursor-pointer group flex flex-col">
-                <div className="w-[60px] h-[60px] bg-brand-gold rounded-full flex items-center justify-center mb-6">
-                  {div.icon}
+              { icon: Leaf, title: "Natural & Organic", desc: "Every ingredient is naturally sourced with no artificial additives or preservatives." },
+              { icon: ShieldCheck, title: "No Preservatives", desc: "Clean formulations free from synthetic chemicals and artificial flavourings." },
+              { icon: Zap, title: "High in Protein", desc: "Nutritionally dense cereals packed with plant-based protein for sustained energy." },
+              { icon: Heart, title: "Family Focused", desc: "Wholesome products the whole family can enjoy, every morning." },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="bg-white/5 border border-white/10 rounded-xl p-7 hover:border-[#f5e3b1]/30 transition-colors">
+                <div className="w-10 h-10 rounded-lg bg-[#f5e3b1]/10 flex items-center justify-center mb-5">
+                  <Icon size={20} className="text-[#f5e3b1]" />
                 </div>
-                <h3 className="font-serif text-[1.4rem] mb-3">{div.title}</h3>
-                <p className="text-[15px] text-brand-gray leading-[1.7] flex-grow">{div.desc}</p>
-                <span className="inline-flex items-center gap-1.5 mt-5 text-brand-gold font-bold text-[14px] tracking-[0.5px] uppercase group-hover:gap-2.5 transition-all">
-                  Learn More →
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CLIENT LOGOS */}
-      <section className="py-20 px-8 bg-white">
-        <div className="max-w-[1200px] mx-auto">
-          <p className="text-[12px] font-bold tracking-[3px] uppercase text-brand-gold mb-4 text-center">Our Network</p>
-          <h2 className="font-serif text-[clamp(2rem,3.5vw,3rem)] leading-[1.1] mb-4 text-center uppercase tracking-[-1px]">Snapshot of Our Clients</h2>
-          
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 mt-12">
-            {clients.map((client, i) => (
-              <div key={i} className="bg-brand-cream rounded-xl h-20 flex items-center justify-center grayscale-[100%] opacity-60 hover:opacity-90 hover:grayscale-0 transition-all duration-200 cursor-default">
-                <span className="font-serif text-[14px] font-bold text-brand-dark tracking-[1px] text-center px-2">{client}</span>
+                <h3 className="font-sans font-bold text-white text-[15px] mb-2">{title}</h3>
+                <p className="text-white/55 text-[13.5px] leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
-          <p className="text-center mt-8 text-[15px] text-brand-gray italic">And many more!</p>
         </div>
       </section>
 
-      {/* CAROUSEL */}
-      <TestimonialCarousel />
+      {/* Product Highlight */}
+      <section className="py-24 px-8 border-t border-white/10">
+        <div className="max-w-[1240px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <p className="text-[#f5e3b1] text-[11px] font-bold tracking-[2.5px] uppercase mb-4">Our Flagship Product</p>
+              <h2 className="font-serif text-4xl md:text-5xl text-white mb-6">Organic Millet Cereal</h2>
+              <p className="text-white/65 text-[16px] leading-relaxed mb-6">
+                Crafted from the finest organic millet grains, our signature cereal delivers exceptional nutrition without compromise. Rich in vitamins, high in plant protein, and completely free from artificial additives.
+              </p>
+              <ul className="space-y-3 mb-8">
+                {["100% organic millet grains", "No added sugar or artificial sweeteners", "Gluten-conscious formulation", "Rich in B vitamins and iron", "Suitable for the whole family"].map(item => (
+                  <li key={item} className="flex items-center gap-3 text-white/70 text-[14px]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#f5e3b1] shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link to="/products" className="inline-flex items-center gap-2 text-[#f5e3b1] font-semibold text-[13px] tracking-[0.5px] uppercase hover:gap-3 transition-all">
+                View Full Range <ArrowRight size={15} />
+              </Link>
+            </div>
+            <div className="relative">
+              <div className="aspect-square rounded-2xl overflow-hidden bg-[#f5e3b1]/5 border border-[#f5e3b1]/10 flex items-center justify-center">
+                <img src="/hnm-logo.svg" alt="HNM Organic Millet Cereal" className="w-2/3 h-2/3 object-contain opacity-60" />
+              </div>
+              <div className="absolute -bottom-4 -right-4 bg-[#f5e3b1] text-[#1a0800] rounded-xl px-5 py-4 shadow-xl">
+                <p className="font-bold text-[22px] leading-none">4.9</p>
+                <p className="text-[11px] font-semibold tracking-wide">★★★★★</p>
+                <p className="text-[11px] mt-1 opacity-70">Customer Rating</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      {/* CTA BANNER */}
-      <section className="bg-brand-gold py-20 px-8 text-center">
-        <h2 className="font-serif text-[clamp(2rem,3vw,2.8rem)] text-white mb-4">Ready to Accelerate Your Growth?</h2>
-        <p className="text-[16px] text-white/85 max-w-[520px] mx-auto mb-10 leading-[1.7]">
-          Take our comprehensive business assessment to discover opportunities for growth and optimization.
-        </p>
-        <div className="flex justify-center gap-4 flex-wrap">
-          <Link
-            to="/assessment"
-            className="bg-white hover:bg-[#f0ede8] text-brand-dark px-7 py-3.5 rounded font-bold text-[14px] tracking-[0.5px] uppercase transition-colors inline-block"
-          >
-            Start Assessment →
-          </Link>
-          <Link
-            to="/contact"
-            className="bg-transparent hover:bg-white text-white hover:text-brand-dark border-2 border-white px-7 py-3.5 rounded font-bold text-[14px] tracking-[0.5px] uppercase transition-colors inline-block"
-          >
-            Schedule a Call
+      {/* CTA */}
+      <section className="py-24 px-8 border-t border-white/10">
+        <div className="max-w-[1240px] mx-auto text-center">
+          <h2 className="font-serif text-4xl text-white mb-6">Ready to Experience Clean Nutrition?</h2>
+          <p className="text-white/60 text-lg max-w-[480px] mx-auto mb-10">
+            Get in touch to learn about our products, retail partnerships, or catering enquiries.
+          </p>
+          <Link to="/contact" className="inline-flex items-center gap-2 bg-[#f5e3b1] text-[#1a0800] px-10 py-4 rounded font-bold text-[13px] tracking-[0.8px] uppercase hover:bg-white transition-colors shadow-lg">
+            Get in Touch <ArrowRight size={16} />
           </Link>
         </div>
       </section>
